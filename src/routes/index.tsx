@@ -77,7 +77,6 @@ function Index() {
       </section>
 
       <section className="content-section getting-started">
-        <p className="section-label">&lt;getting started&gt;</p>
         <h2>A few steps to your next conversation.</h2>
         <ol><li><strong>Download</strong> the Windows installer from the latest stable <a href={latest?.html_url ?? `${repository}/releases`} target="_blank" rel="noreferrer">GitHub release</a>.</li><li><strong>Run the installer.</strong> Review the release information first: Yap++ is an unsigned community app, so Windows may show a security warning.</li><li><strong>Open Yap++.</strong> Get back to Yapin', and explore the available plugins and themes.</li></ol>
       </section>
