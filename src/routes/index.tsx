@@ -33,10 +33,27 @@ function Index() {
   const downloadUrl = installer?.browser_download_url ?? `${repository}/releases/latest`;
   const commit = github.data?.commit;
   const icons = [Puzzle, Palette, Code2];
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(window.scrollY > 24);
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return <div className="site-shell">
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="wrap site-header-inner">
         <div className="site-brand-group">
           <a href="#main" className="site-brand" aria-label="Yap++ home"><span>Yap<span className="brand-plus">++</span></span></a>
@@ -50,6 +67,7 @@ function Index() {
           <a href={repository} target="_blank" rel="noreferrer" className="github-nav"><Github size={16} /><span>GitHub</span></a>
         </nav>
       </div>
+      <span className="scroll-progress" aria-hidden="true" style={{ transform: `scaleX(${progress})` }} />
     </header>
 
     <main id="main" className="wrap">
@@ -95,6 +113,7 @@ function Index() {
 
       <section className="content-section about-section"><h2>Community-made. Not official.</h2><p className="section-intro">{brand.blurb} Yap++ is not affiliated with Yapin'.</p><div className="faq-list">{faq.filter((_, i) => i > 1).map((item) => <details key={item.q}><summary>{item.q}<span>+</span></summary><p>{item.a}</p></details>)}</div></section>
     </main>
+    <div className="bottom-blur" aria-hidden="true" />
     <footer className="wrap site-footer"><span>Yap<span className="brand-plus">++</span></span><a href={repository} target="_blank" rel="noreferrer"><Github size={14} /> View on GitHub <ArrowUpRight size={13} /></a></footer>
   </div>;
 }
