@@ -36,15 +36,20 @@ function Index() {
 
   return <div className="site-shell">
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header wrap">
-      <a href="#main" className="site-brand" aria-label="Yap++ home"><span>Yap<span className="brand-plus">++</span></span></a>
-      <nav aria-label="Main navigation">
-        <a href="#download">Download</a>
-        <a href={`${repository}/tree/main/plugins`} target="_blank" rel="noreferrer">Plugins</a>
-        <a href={`${repository}/tree/main/themes`} target="_blank" rel="noreferrer">Themes</a>
-        <a href="#updates">Changelog</a>
-        <a href={repository} target="_blank" rel="noreferrer" className="github-nav"><Github size={16} /><span>GitHub</span></a>
-      </nav>
+    <header className="site-header">
+      <div className="wrap site-header-inner">
+        <div className="site-brand-group">
+          <a href="#main" className="site-brand" aria-label="Yap++ home"><span>Yap<span className="brand-plus">++</span></span></a>
+          <span className="header-note">for Yapin'. Made by the community.</span>
+        </div>
+        <nav aria-label="Main navigation">
+          <a href="#download">Download</a>
+          <a href={`${repository}/tree/main/plugins`} target="_blank" rel="noreferrer">Plugins</a>
+          <a href={`${repository}/tree/main/themes`} target="_blank" rel="noreferrer">Themes</a>
+          <a href="#updates">Changelog</a>
+          <a href={repository} target="_blank" rel="noreferrer" className="github-nav"><Github size={16} /><span>GitHub</span></a>
+        </nav>
+      </div>
     </header>
 
     <main id="main" className="wrap">
@@ -90,6 +95,6 @@ function Index() {
 
       <section className="content-section about-section"><h2>Community-made. Not official.</h2><p className="section-intro">{brand.blurb} Yap++ is not affiliated with Yapin'.</p><div className="faq-list">{faq.filter((_, i) => i > 1).map((item) => <details key={item.q}><summary>{item.q}<span>+</span></summary><p>{item.a}</p></details>)}</div></section>
     </main>
-    <footer className="wrap site-footer"><span>Yap<span className="brand-plus">++</span> <span className="footer-note">for Yapin'. Made by the community.</span></span><a href={repository} target="_blank" rel="noreferrer"><Github size={14} /> View on GitHub <ArrowUpRight size={13} /></a></footer>
+    <footer className="wrap site-footer"><span>Yap<span className="brand-plus">++</span></span><a href={repository} target="_blank" rel="noreferrer"><Github size={14} /> View on GitHub <ArrowUpRight size={13} /></a></footer>
   </div>;
 }
