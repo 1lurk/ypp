@@ -70,7 +70,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outl
 .site-header nav { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--muted-foreground); transition: gap .35s ease; }
 .site-header.is-scrolled nav { gap: 20px; }
 .scroll-progress { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: linear-gradient(90deg, var(--primary), var(--peach)); transform: scaleX(0); transform-origin: center center; transition: transform .12s linear; }
-.bottom-blur { position: fixed; left: 0; right: 0; bottom: 0; height: 112px; z-index: 12; pointer-events: none; backdrop-filter: blur(16px); mask-image: linear-gradient(to bottom, transparent, #000 62%); background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--foreground) 5%, transparent) 55%, color-mix(in oklab, var(--foreground) 9%, transparent)); opacity: 0; transition: opacity .5s ease; }
+.bottom-blur { position: fixed; left: 0; right: 0; bottom: 0; height: 112px; z-index: 12; pointer-events: none; backdrop-filter: blur(16px); mask-image: linear-gradient(to bottom, transparent, #000 62%); background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--foreground) 5%, transparent) 55%, color-mix(in oklab, var(--foreground) 9%, transparent)); opacity: 0; transition: opacity 1.4s ease-out; }
 .bottom-blur.is-active { opacity: 1; transition-duration: .12s; }
 .site-header nav a:hover, .site-footer a:hover { color: var(--primary); }
 .github-nav { display: inline-flex; align-items: center; gap: 7px; }
