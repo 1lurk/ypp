@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { brand, hero, features, faq } from "@/content/yap";
 import { githubOptions, repository, windowsInstaller } from "@/lib/github";
 import logo from "@/assets/yapplusplus-pixel-logo.png.asset.json";
-import icon from "@/assets/yapplusplus-icon.png.asset.json";
 
 const description = "Yap++ is an unofficial client for Yapin' with plugins and themes. Get the latest Windows installer and follow updates from GitHub.";
 export const Route = createFileRoute("/")({
@@ -38,7 +37,7 @@ function Index() {
   return <div className="site-shell">
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header wrap">
-      <a href="#main" className="site-brand" aria-label="Yap++ home"><img src={icon.url} alt="" width="30" height="30" /><span>Yap<span className="brand-plus">++</span></span></a>
+      <a href="#main" className="site-brand" aria-label="Yap++ home"><span>Yap<span className="brand-plus">++</span></span></a>
       <nav aria-label="Main navigation">
         <a href="#download">Download</a>
         <a href={`${repository}/tree/main/plugins`} target="_blank" rel="noreferrer">Plugins</a>
