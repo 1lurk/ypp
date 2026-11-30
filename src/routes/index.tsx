@@ -35,19 +35,28 @@ function Index() {
   const icons = [Puzzle, Palette, Code2];
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [scrolling, setScrolling] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    let idle: number | undefined;
+    const read = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setScrolled(window.scrollY > 24);
       setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
     };
-    onScroll();
+    const onScroll = () => {
+      read();
+      setScrolling(true);
+      if (idle !== undefined) window.clearTimeout(idle);
+      idle = window.setTimeout(() => setScrolling(false), 320);
+    };
+    read();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      if (idle !== undefined) window.clearTimeout(idle);
     };
   }, []);
 
@@ -113,7 +122,7 @@ function Index() {
 
       <section className="content-section about-section"><h2>Community-made. Not official.</h2><p className="section-intro">{brand.blurb} Yap++ is not affiliated with Yapin'.</p><div className="faq-list">{faq.filter((_, i) => i > 1).map((item) => <details key={item.q}><summary>{item.q}<span>+</span></summary><p>{item.a}</p></details>)}</div></section>
     </main>
-    <div className="bottom-blur" aria-hidden="true" />
+    <div className={`bottom-blur${scrolling ? " is-active" : ""}`} aria-hidden="true" />
     <footer className="wrap site-footer"><span>Yap<span className="brand-plus">++</span></span><a href={repository} target="_blank" rel="noreferrer"><Github size={14} /> View on GitHub <ArrowUpRight size={13} /></a></footer>
   </div>;
 }
